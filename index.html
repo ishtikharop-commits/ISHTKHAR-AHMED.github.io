@@ -1,230 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090b16" />
-  <title>Your Name | Creative Portfolio</title>
-  <meta name="description" content="Personal portfolio of Your Name — student, creator and aspiring web developer." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090714">
+  <title>Ishtkhar Ahmed | Creative Portfolio</title>
+  <meta name="description" content="Personal portfolio of Ishtkhar Ahmed — student, creator and aspiring web developer.">
   <style>
     :root {
-      --bg: #090b16;
-      --surface: rgba(255,255,255,.065);
-      --surface-strong: rgba(255,255,255,.10);
-      --text: #f6f7ff;
-      --muted: #a8aec5;
-      --line: rgba(255,255,255,.13);
-      --accent: #9b7bff;
-      --accent2: #39d9c5;
-      --shadow: 0 22px 70px rgba(0,0,0,.28);
-    }
-    body.light {
-      --bg: #f5f6ff;
-      --surface: rgba(255,255,255,.78);
-      --surface-strong: #fff;
-      --text: #17182b;
-      --muted: #62677e;
-      --line: rgba(31,35,67,.13);
-      --accent: #7050e8;
-      --accent2: #078f83;
-      --shadow: 0 22px 70px rgba(50,45,100,.12);
+      --bg: #090714;
+      --panel: rgba(25, 19, 48, .72);
+      --text: #f5f0ff;
+      --muted: #b9b0cf;
+      --line: rgba(194, 165, 255, .18);
+      --accent: #bd8cff;
+      --accent2: #7b68ee;
+      --shadow: 0 20px 60px rgba(0,0,0,.32);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden;
-      transition: background .3s, color .3s;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 8%, rgba(117, 77, 190, .28), transparent 34%),
+        radial-gradient(ellipse at 88% 35%, rgba(79, 61, 157, .22), transparent 30%),
+        linear-gradient(145deg, #090714 0%, #100b20 48%, #090714 100%);
+      line-height: 1.7;
+      overflow-x: hidden;
     }
-    body::before, body::after {
-      content: ""; position: fixed; width: 320px; height: 320px; border-radius: 50%;
-      filter: blur(100px); opacity: .22; z-index: -1; pointer-events: none;
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      opacity: .32;
+      background-image: radial-gradient(rgba(255,255,255,.7) .7px, transparent .7px);
+      background-size: 43px 43px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
     }
-    body::before { background: var(--accent); top: 80px; left: -160px; }
-    body::after { background: var(--accent2); right: -170px; bottom: 5%; }
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
-    .nav {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
-      background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line);
+    .container { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9,7,20,.78); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
     }
-    .nav-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .logo { font-size: 1.1rem; font-weight: 850; letter-spacing: -.7px; }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .92rem; }
-    .nav-links a:hover { color: var(--text); }
-    .theme-btn, .menu-btn {
-      border: 1px solid var(--line); color: var(--text); background: var(--surface);
-      border-radius: 12px; padding: 9px 12px; cursor: pointer;
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 900; letter-spacing: 2px; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 27px; align-items: center; color: var(--muted); font-size: .93rem; }
+    .nav-links a:hover { color: white; }
+    .menu-btn { display: none; border: 1px solid var(--line); color: white; background: var(--panel); padding: 8px 12px; border-radius: 10px; }
+    .hero { min-height: 86vh; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; padding: 80px 0; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 4px; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.8rem); line-height: 1.04; margin: 18px 0; letter-spacing: -3px; }
+    .gradient-name { display: block; background: linear-gradient(100deg, #fff 5%, #d8b9ff 48%, #8f7aff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero h2 { font-size: clamp(1.25rem, 3vw, 1.8rem); color: #d7c9f2; font-weight: 600; }
+    .hero p { color: var(--muted); max-width: 590px; margin: 18px 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; padding: 12px 22px; border-radius: 999px; font-weight: 750; border: 1px solid var(--line); transition: .25s; }
+    .btn.primary { background: linear-gradient(110deg, #9d70e8, #6958d8); border: 0; box-shadow: 0 10px 30px rgba(130,93,220,.28); }
+    .btn:hover { transform: translateY(-3px); }
+    .photo-wrap { width: min(330px, 75vw); aspect-ratio: 1; justify-self: center; position: relative; }
+    .photo-wrap::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; background: conic-gradient(from 30deg, #a67aff, transparent 30%, #6e5bd0, transparent 75%, #a67aff); filter: blur(1px); opacity: .8; }
+    .photo-frame { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 5px solid #17102b; background: linear-gradient(145deg,#2b1c49,#100b20); box-shadow: 0 25px 80px rgba(0,0,0,.55); }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    section { padding: 88px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head .eyebrow { margin-bottom: 8px; }
+    h3 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; letter-spacing: -1px; }
+    .section-head p { color: var(--muted); margin-top: 9px; }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+      padding: 26px; box-shadow: var(--shadow); backdrop-filter: blur(14px);
+      transition: transform .3s, border-color .3s;
     }
-    .menu-btn { display: none; }
-    .hero { min-height: 680px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; padding: 90px 0 75px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent2); font-weight: 700; font-size: .82rem; letter-spacing: 1.6px; text-transform: uppercase; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 16px var(--accent2); }
-    h1 { font-size: clamp(3rem, 7vw, 5.7rem); line-height: .99; letter-spacing: -4px; margin: 22px 0; }
-    .gradient { background: linear-gradient(100deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero p { color: var(--muted); max-width: 590px; font-size: 1.08rem; }
-    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
-    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border-radius: 13px; padding: 12px 19px; font-weight: 750; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
-    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .btn.primary { color: white; border: 0; background: linear-gradient(110deg, #7958ed, #16bba9); }
-    .hero-card { min-height: 390px; display: grid; place-items: center; position: relative; }
-    .orbit { width: min(330px, 75vw); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; animation: float 6s ease-in-out infinite; position: relative; }
-    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px dashed var(--line); border-radius: 50%; inset: 24px; }
-    .orbit::after { inset: 52px; border-style: solid; }
-    .avatar { width: 185px; height: 185px; border-radius: 38% 62% 55% 45% / 43% 42% 58% 57%; display: grid; place-items: center; font-size: 4rem; font-weight: 900; color: white; background: linear-gradient(135deg, #8b65f5, #20c9b8); box-shadow: 0 20px 65px rgba(117,91,235,.35); }
-    .orbit-tag { position: absolute; background: var(--surface-strong); border: 1px solid var(--line); padding: 9px 13px; border-radius: 12px; font-size: .82rem; box-shadow: var(--shadow); }
-    .tag-one { top: 12%; right: -5%; } .tag-two { bottom: 13%; left: -8%; }
-    @keyframes float { 50% { transform: translateY(-12px) rotate(3deg); } }
-    section { padding: 78px 0; }
-    .section-head { margin-bottom: 30px; }
-    .kicker { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-weight: 800; font-size: .78rem; }
-    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -1.5px; margin-top: 7px; }
-    .section-intro { color: var(--muted); max-width: 620px; margin-top: 8px; }
-    .glass { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
-    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
-    .about-card { padding: 28px; }
-    .about-card p { color: var(--muted); }
-    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fact { padding: 19px; }
-    .fact strong { display: block; font-size: 1.5rem; color: var(--accent2); }
-    .fact span { color: var(--muted); font-size: .9rem; }
+    .card:hover { transform: translateY(-7px); border-color: rgba(189,140,255,.55); }
+    .card h4 { font-size: 1.15rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); }
     .skills { display: flex; flex-wrap: wrap; gap: 12px; }
-    .skill { padding: 11px 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; color: var(--muted); }
-    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .project { padding: 23px; transition: transform .25s, border-color .25s; }
-    .project:hover { transform: translateY(-7px); border-color: var(--accent); }
-    .project-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #7958ed33, #16bba933); font-size: 1.4rem; margin-bottom: 20px; }
-    .project p { color: var(--muted); font-size: .94rem; margin: 9px 0 17px; }
-    .project a { color: var(--accent2); font-weight: 750; font-size: .9rem; }
-    .contact { padding: 34px; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
-    .contact p { color: var(--muted); margin-top: 8px; }
-    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .88rem; }
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .skill { padding: 11px 17px; border-radius: 999px; background: rgba(160,122,225,.12); border: 1px solid var(--line); color: #e8dcff; }
+    .contact-card { display: flex; justify-content: space-between; align-items: center; gap: 25px; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; text-align: center; color: var(--muted); font-size: .9rem; }
+    .reveal { opacity: 0; transform: translateY(38px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
     .reveal.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 75px; text-align: center; }
-      .hero p { margin: auto; } .eyebrow, .actions { justify-content: center; }
-      .hero-card { min-height: 340px; }
-      .about-grid { grid-template-columns: 1fr; }
-      .projects { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 20px; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; }
-      .nav-links.open { display: flex; } .menu-btn { display: inline-block; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 65px 0; gap: 40px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .actions { justify-content: center; }
+      .photo-wrap { grid-row: 1; width: 230px; }
+      .card-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 22px 5%; background: #100b20; border-bottom: 1px solid var(--line); flex-direction: column; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      section { padding: 65px 0; }
+      h1 { letter-spacing: -1.5px; }
     }
-    @media (max-width: 520px) {
-      .wrap { width: min(100% - 28px, 1100px); }
-      h1 { letter-spacing: -2.5px; }
-      .projects { grid-template-columns: 1fr; }
-      .contact { align-items: flex-start; flex-direction: column; padding: 25px; }
-      section { padding: 60px 0; }
-      .facts { gap: 8px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { transition: none; opacity: 1; transform: none; } }
   </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="logo" href="#home">YOUR<span>NAME.</span></a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-      </nav>
-      <div style="display:flex;gap:8px">
-        <button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">☀️ Light</button>
-        <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">ISHTKHAR<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main>
-    <div class="wrap hero" id="home">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="dot"></span> HELLO, WELCOME TO MY WORLD</div>
-        <h1>I'm <span class="gradient">Your Name</span><br />Creative Mind.</h1>
-        <p>I'm a student and an aspiring web creator who enjoys learning new things, building digital ideas and turning creativity into useful experiences.</p>
+    <div class="container hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Welcome to my portfolio</div>
+        <h1>I'm <span class="gradient-name">Ishtkhar Ahmed</span></h1>
+        <h2>Creative Mind.</h2>
+        <p>Student, creator and aspiring web developer.</p>
         <div class="actions">
-          <a class="btn primary" href="#projects">Explore my work ↗</a>
-          <a class="btn" href="#contact">Let's connect</a>
+          <a class="btn primary" href="#projects">Explore My Work</a>
+          <a class="btn" href="#contact">Contact Me</a>
         </div>
       </div>
-      <div class="hero-card reveal">
-        <div class="orbit">
-          <div class="avatar">YN</div>
-          <div class="orbit-tag tag-one">✦ Creative thinker</div>
-          <div class="orbit-tag tag-two">⌘ Always learning</div>
+      <div class="photo-wrap reveal">
+        <div class="photo-frame">
+          <!-- Apni photo ko repository mein profile.jpg naam se upload karein -->
+          <img src="profile.jpg" alt="Ishtkhar Ahmed" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;height:100%;display:grid;place-items:center;color:#d8b9ff;font-size:5rem;font-weight:900&quot;>IA</div>';">
         </div>
       </div>
     </div>
 
     <section id="about">
-      <div class="wrap">
-        <div class="section-head reveal"><div class="kicker">A little about me</div><h2>Curious by nature.<br /><span class="gradient">Creative by choice.</span></h2></div>
-        <div class="about-grid">
-          <div class="glass about-card reveal">
-            <p>Hi! I'm <strong>Your Name</strong>. I'm currently learning, exploring technology and developing my skills step by step. This portfolio is my little corner of the internet where I can share my journey, projects and goals. I'm always open to learning, collaborating and trying something new.</p>
-          </div>
-          <div class="facts reveal">
-            <div class="glass fact"><strong>01</strong><span>Keep learning</span></div>
-            <div class="glass fact"><strong>02</strong><span>Think creatively</span></div>
-            <div class="glass fact"><strong>03</strong><span>Build with purpose</span></div>
-            <div class="glass fact"><strong>04</strong><span>Grow every day</span></div>
-          </div>
-        </div>
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Get to know me</div><h3>About Me</h3></div>
+        <div class="card"><p>Hi! I'm Ishtkhar Ahmed, a student, creator and aspiring web developer. I enjoy learning new things and creating creative digital experiences.</p></div>
       </div>
     </section>
 
     <section id="skills">
-      <div class="wrap">
-        <div class="section-head reveal"><div class="kicker">What I'm learning</div><h2>My <span class="gradient">toolkit.</span></h2><p class="section-intro">Edit these skills to match what you actually know. Add more as you learn.</p></div>
-        <div class="skills reveal">
-          <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Responsive Design</span><span class="skill">GitHub</span><span class="skill">Creative Thinking</span>
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">What I work with</div><h3>My Skills</h3></div>
+        <div class="skills">
+          <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span>
+          <span class="skill">Responsive Design</span><span class="skill">GitHub</span><span class="skill">Creative Thinking</span>
         </div>
       </div>
     </section>
 
     <section id="projects">
-      <div class="wrap">
-        <div class="section-head reveal"><div class="kicker">Selected work</div><h2>Things I've <span class="gradient">created.</span></h2><p class="section-intro">These are starter project cards. Replace them with your real projects and links.</p></div>
-        <div class="projects">
-          <article class="glass project reveal"><div class="project-icon">🌐</div><h3>Personal Portfolio</h3><p>A responsive website to introduce myself, share my skills and show my work.</p><a href="#contact">Project details ↗</a></article>
-          <article class="glass project reveal"><div class="project-icon">🧩</div><h3>Creative Web Concept</h3><p>A place to showcase a web design or front-end experiment as I build it.</p><a href="#contact">Project details ↗</a></article>
-          <article class="glass project reveal"><div class="project-icon">🚀</div><h3>Upcoming Project</h3><p>I'm working towards my next idea. Check back soon for updates.</p><a href="#contact">Project details ↗</a></article>
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Some of my work</div><h3>My Projects</h3></div>
+        <div class="card-grid">
+          <article class="card"><h4>Personal Portfolio</h4><p>A personal website to showcase my skills and work.</p></article>
+          <article class="card"><h4>Creative Web Concept</h4><p>A creative web design concept focused on modern visuals.</p></article>
+          <article class="card"><h4>Upcoming Project</h4><p>More creative work coming soon.</p></article>
         </div>
       </div>
     </section>
 
     <section id="contact">
-      <div class="wrap">
-        <div class="glass contact reveal">
-          <div><div class="kicker">Have an idea?</div><h2>Let's make something <span class="gradient">great.</span></h2><p>For collaboration, questions or just to say hello, send me an email.</p></div>
-          <!-- Replace the email address below with your own. -->
-          <a class="btn primary" href="mailto:your-email@example.com">Contact me ✉</a>
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Let's connect</div><h3>Contact Me</h3></div>
+        <div class="card contact-card">
+          <div><h4>Have a project or idea?</h4><p>Feel free to get in touch with me.</p></div>
+          <a class="btn primary" href="mailto:your-email@example.com">your-email@example.com</a>
         </div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap">© <span id="year"></span> Your Name. Made with curiosity and code.</div></footer>
+
+  <footer><div class="container">© 2026 Ishtkhar Ahmed. All rights reserved.</div></footer>
 
   <script>
-    const body = document.body;
-    const themeBtn = document.getElementById('themeBtn');
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
-
-    themeBtn.addEventListener('click', () => {
-      body.classList.toggle('light');
-      const isLight = body.classList.contains('light');
-      themeBtn.textContent = isLight ? '🌙 Dark' : '☀️ Light';
-    });
     menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -234,7 +184,10 @@
         }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal').forEach((element, index) => {
+      element.style.transitionDelay = `${Math.min(index % 3, 2) * 100}ms`;
+      observer.observe(element);
+    });
   </script>
 </body>
-  </html>
+</html>
