@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -80,6 +81,9 @@
     .skills { display: flex; flex-wrap: wrap; gap: 12px; }
     .skill { padding: 11px 17px; border-radius: 999px; background: rgba(160,122,225,.12); border: 1px solid var(--line); color: #e8dcff; }
     .contact-card { display: flex; justify-content: space-between; align-items: center; gap: 25px; flex-wrap: wrap; }
+    .contact-details p { color: var(--muted); margin: 8px 0; overflow-wrap: anywhere; }
+    .contact-details a { color: #d8b9ff; }
+    .contact-details a:hover { text-decoration: underline; }
     footer { border-top: 1px solid var(--line); padding: 25px 0; text-align: center; color: var(--muted); font-size: .9rem; }
     .reveal { opacity: 0; transform: translateY(38px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
     .reveal.show { opacity: 1; transform: translateY(0); }
@@ -141,7 +145,7 @@
         <div class="section-head"><div class="eyebrow">What I work with</div><h3>My Skills</h3></div>
         <div class="skills">
           <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span>
-          <span class="skill">Responsive Design</span><span class="skill">GitHub</span><span class="skill">Creative Thinking</span>
+          <span class="skill">Responsive Design</span><span class="skill">Creative Thinking</span>
         </div>
       </div>
     </section>
@@ -161,8 +165,18 @@
       <div class="container reveal">
         <div class="section-head"><div class="eyebrow">Let's connect</div><h3>Contact Me</h3></div>
         <div class="card contact-card">
-          <div><h4>Have a project or idea?</h4><p>Feel free to get in touch with me.</p></div>
-          <a class="btn primary" href="mailto:your-email@example.com">your-email@example.com</a>
+          <div>
+            <h4>Have a project or idea?</h4>
+            <p>Feel free to get in touch with me.</p>
+          </div>
+          <div class="contact-details">
+            <p>📧 Gmail:
+              <a href="mailto:ishtikharop@gmail.com">ishtikharop@gmail.com</a>
+            </p>
+            <p>📞 Phone:
+              <a href="tel:+918447214507">+91 8447214507</a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -190,4 +204,5 @@
     });
   </script>
 </body>
-</html>
+          </html>
+          
