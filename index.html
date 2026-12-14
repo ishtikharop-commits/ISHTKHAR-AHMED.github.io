@@ -2,207 +2,375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090714">
-  <title>Ishtkhar Ahmed | Creative Portfolio</title>
-  <meta name="description" content="Personal portfolio of Ishtkhar Ahmed — student, creator and aspiring web developer.">
-  <style>
-    :root {
-      --bg: #090714;
-      --panel: rgba(25, 19, 48, .72);
-      --text: #f5f0ff;
-      --muted: #b9b0cf;
-      --line: rgba(194, 165, 255, .18);
-      --accent: #bd8cff;
-      --accent2: #7b68ee;
-      --shadow: 0 20px 60px rgba(0,0,0,.32);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 15% 8%, rgba(117, 77, 190, .28), transparent 34%),
-        radial-gradient(ellipse at 88% 35%, rgba(79, 61, 157, .22), transparent 30%),
-        linear-gradient(145deg, #090714 0%, #100b20 48%, #090714 100%);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      opacity: .32;
-      background-image: radial-gradient(rgba(255,255,255,.7) .7px, transparent .7px);
-      background-size: 43px 43px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1100px, 90%); margin: auto; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(9,7,20,.78); backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
-    }
-    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { font-weight: 900; letter-spacing: 2px; font-size: 1.05rem; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 27px; align-items: center; color: var(--muted); font-size: .93rem; }
-    .nav-links a:hover { color: white; }
-    .menu-btn { display: none; border: 1px solid var(--line); color: white; background: var(--panel); padding: 8px 12px; border-radius: 10px; }
-    .hero { min-height: 86vh; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; padding: 80px 0; }
-    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 4px; font-size: .78rem; font-weight: 800; }
-    h1 { font-size: clamp(2.8rem, 7vw, 5.8rem); line-height: 1.04; margin: 18px 0; letter-spacing: -3px; }
-    .gradient-name { display: block; background: linear-gradient(100deg, #fff 5%, #d8b9ff 48%, #8f7aff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero h2 { font-size: clamp(1.25rem, 3vw, 1.8rem); color: #d7c9f2; font-weight: 600; }
-    .hero p { color: var(--muted); max-width: 590px; margin: 18px 0 28px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
-    .btn { display: inline-flex; padding: 12px 22px; border-radius: 999px; font-weight: 750; border: 1px solid var(--line); transition: .25s; }
-    .btn.primary { background: linear-gradient(110deg, #9d70e8, #6958d8); border: 0; box-shadow: 0 10px 30px rgba(130,93,220,.28); }
-    .btn:hover { transform: translateY(-3px); }
-    .photo-wrap { width: min(330px, 75vw); aspect-ratio: 1; justify-self: center; position: relative; }
-    .photo-wrap::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; background: conic-gradient(from 30deg, #a67aff, transparent 30%, #6e5bd0, transparent 75%, #a67aff); filter: blur(1px); opacity: .8; }
-    .photo-frame { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 5px solid #17102b; background: linear-gradient(145deg,#2b1c49,#100b20); box-shadow: 0 25px 80px rgba(0,0,0,.55); }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    section { padding: 88px 0; }
-    .section-head { margin-bottom: 32px; }
-    .section-head .eyebrow { margin-bottom: 8px; }
-    h3 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; letter-spacing: -1px; }
-    .section-head p { color: var(--muted); margin-top: 9px; }
-    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
-      padding: 26px; box-shadow: var(--shadow); backdrop-filter: blur(14px);
-      transition: transform .3s, border-color .3s;
-    }
-    .card:hover { transform: translateY(-7px); border-color: rgba(189,140,255,.55); }
-    .card h4 { font-size: 1.15rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); }
-    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
-    .skill { padding: 11px 17px; border-radius: 999px; background: rgba(160,122,225,.12); border: 1px solid var(--line); color: #e8dcff; }
-    .contact-card { display: flex; justify-content: space-between; align-items: center; gap: 25px; flex-wrap: wrap; }
-    .contact-details p { color: var(--muted); margin: 8px 0; overflow-wrap: anywhere; }
-    .contact-details a { color: #d8b9ff; }
-    .contact-details a:hover { text-decoration: underline; }
-    footer { border-top: 1px solid var(--line); padding: 25px 0; text-align: center; color: var(--muted); font-size: .9rem; }
-    .reveal { opacity: 0; transform: translateY(38px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
-    .reveal.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; text-align: center; padding: 65px 0; gap: 40px; }
-      .hero p { margin-left: auto; margin-right: auto; }
-      .actions { justify-content: center; }
-      .photo-wrap { grid-row: 1; width: 230px; }
-      .card-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 22px 5%; background: #100b20; border-bottom: 1px solid var(--line); flex-direction: column; }
-      .nav-links.open { display: flex; }
-      .menu-btn { display: block; }
-      section { padding: 65px 0; }
-      h1 { letter-spacing: -1.5px; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { transition: none; opacity: 1; transform: none; } }
-  </style>
-</head>
-<body>
-  <header>
-    <nav class="container">
-      <a class="brand" href="#home">ISHTKHAR<span>.</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090714">
+<title>Ishtkhar Ahmed | Creative Portfolio</title>
+<meta name="description" content="Personal portfolio of Ishtkhar Ahmed.">
 
-  <main>
-    <div class="container hero" id="home">
-      <div class="reveal">
-        <div class="eyebrow">Welcome to my portfolio</div>
-        <h1>I'm <span class="gradient-name">Ishtkhar Ahmed</span></h1>
-        <h2>Creative Mind.</h2>
-        <p>Student, creator and aspiring web developer.</p>
-        <div class="actions">
-          <a class="btn primary" href="#projects">Explore My Work</a>
-          <a class="btn" href="#contact">Contact Me</a>
-        </div>
-      </div>
-      <div class="photo-wrap reveal">
-        <div class="photo-frame">
-          <!-- Apni photo ko repository mein profile.jpg naam se upload karein -->
-          <img src="profile.jpg" alt="Ishtkhar Ahmed" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;height:100%;display:grid;place-items:center;color:#d8b9ff;font-size:5rem;font-weight:900&quot;>IA</div>';">
-        </div>
+<style>
+:root {
+  --panel: rgba(25,19,48,.72);
+  --text: #f5f0ff;
+  --muted: #b9b0cf;
+  --line: rgba(194,165,255,.18);
+  --accent: #bd8cff;
+  --shadow: 0 20px 60px rgba(0,0,0,.32);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 15% 8%,rgba(117,77,190,.28),transparent 34%),
+    radial-gradient(ellipse at 88% 35%,rgba(79,61,157,.22),transparent 30%),
+    linear-gradient(145deg,#090714,#100b20 48%,#090714);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+a { color:inherit; text-decoration:none; }
+.container { width:min(1100px,90%); margin:auto; }
+header {
+  position:sticky; top:0; z-index:20;
+  background:rgba(9,7,20,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+nav {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand { font-weight:900; letter-spacing:2px; font-size:1.2rem; }
+.brand span { color:var(--accent); }
+.nav-links {
+  display:flex; gap:24px;
+  align-items:center;
+  color:var(--muted);
+  font-size:.93rem;
+}
+.nav-links a:hover { color:white; }
+.nav-links .blog-link {
+  color:white;
+  background:linear-gradient(110deg,#9d70e8,#6958d8);
+  padding:7px 17px;
+  border-radius:30px;
+}
+.menu-btn {
+  display:none;
+  border:1px solid var(--line);
+  color:white;
+  background:var(--panel);
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:20px;
+}
+.hero {
+  min-height:86vh;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:50px;
+  padding:80px 0;
+}
+.eyebrow {
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:.78rem;
+  font-weight:800;
+}
+h1 {
+  font-size:clamp(2.8rem,7vw,5.8rem);
+  line-height:1.04;
+  margin:18px 0;
+  letter-spacing:-3px;
+}
+.gradient-name {
+  display:block;
+  background:linear-gradient(100deg,#fff 5%,#d8b9ff 48%,#8f7aff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero h2 {
+  font-size:clamp(1.25rem,3vw,1.8rem);
+  color:#d7c9f2;
+}
+.hero p { color:var(--muted); max-width:590px; margin:18px 0 28px; }
+.actions { display:flex; flex-wrap:wrap; gap:13px; }
+.btn {
+  display:inline-flex;
+  padding:12px 22px;
+  border-radius:999px;
+  font-weight:750;
+  border:1px solid var(--line);
+  transition:.25s;
+}
+.btn.primary {
+  background:linear-gradient(110deg,#9d70e8,#6958d8);
+  border:0;
+  box-shadow:0 10px 30px rgba(130,93,220,.28);
+}
+.btn:hover { transform:translateY(-3px); }
+.photo-wrap {
+  width:min(330px,75vw);
+  aspect-ratio:1;
+  justify-self:center;
+  position:relative;
+}
+.photo-wrap::before {
+  content:"";
+  position:absolute;
+  inset:-12px;
+  border-radius:50%;
+  background:conic-gradient(from 30deg,#a67aff,transparent 30%,#6e5bd0,transparent 75%,#a67aff);
+}
+.photo-frame {
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  overflow:hidden;
+  border:5px solid #17102b;
+  background:linear-gradient(145deg,#2b1c49,#100b20);
+  box-shadow:0 25px 80px rgba(0,0,0,.55);
+}
+.photo-frame img {
+  width:100%; height:100%;
+  object-fit:cover; display:block;
+}
+section { padding:88px 0; }
+.section-head { margin-bottom:32px; }
+.section-head .eyebrow { margin-bottom:8px; }
+h3 {
+  font-size:clamp(2rem,4vw,3rem);
+  line-height:1.2;
+}
+.card-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:26px;
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+.card:hover {
+  transform:translateY(-7px);
+  border-color:rgba(189,140,255,.55);
+}
+.card h4 { font-size:1.15rem; margin-bottom:10px; }
+.card p { color:var(--muted); }
+.skills { display:flex; flex-wrap:wrap; gap:12px; }
+.skill {
+  padding:11px 17px;
+  border-radius:999px;
+  background:rgba(160,122,225,.12);
+  border:1px solid var(--line);
+  color:#e8dcff;
+}
+.contact-card {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+.contact-details p { color:var(--muted); margin:8px 0; }
+.contact-details a { color:#d8b9ff; overflow-wrap:anywhere; }
+footer {
+  border-top:1px solid var(--line);
+  padding:25px 0;
+  text-align:center;
+  color:var(--muted);
+}
+.reveal {
+  opacity:0;
+  transform:translateY(38px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.reveal.show { opacity:1; transform:translateY(0); }
+
+@media(max-width:760px) {
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:65px 0;
+    gap:40px;
+  }
+  .hero p { margin-left:auto; margin-right:auto; }
+  .actions { justify-content:center; }
+  .photo-wrap { grid-row:1; width:230px; }
+  .card-grid { grid-template-columns:1fr; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:76px; left:0; right:0;
+    padding:22px 5%;
+    background:#100b20;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+  }
+  .nav-links.open { display:flex; }
+  .menu-btn { display:block; }
+  section { padding:65px 0; }
+  h1 { letter-spacing:-1.5px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .reveal { transition:none; opacity:1; transform:none; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <nav class="container">
+    <a class="brand" href="#home">ISHTKHAR<span>.</span></a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="blog.html" class="blog-link">Blog ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="container hero" id="home">
+    <div class="reveal">
+      <div class="eyebrow">Welcome to my portfolio</div>
+      <h1>I'm <span class="gradient-name">Ishtkhar Ahmed</span></h1>
+      <h2>Creative Mind.</h2>
+      <p>Student, creator and aspiring web developer.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore My Work</a>
+        <a class="btn" href="#contact">Contact Me</a>
       </div>
     </div>
 
-    <section id="about">
-      <div class="container reveal">
-        <div class="section-head"><div class="eyebrow">Get to know me</div><h3>About Me</h3></div>
-        <div class="card"><p>Hi! I'm Ishtkhar Ahmed, a student, creator and aspiring web developer. I enjoy learning new things and creating creative digital experiences.</p></div>
+    <div class="photo-wrap reveal">
+      <div class="photo-frame">
+        <img src="profile.jpg" alt="Ishtkhar Ahmed"
+        onerror="this.style.display='none';this.parentElement.innerHTML='<div style=&quot;height:100%;display:grid;place-items:center;color:#d8b9ff;font-size:5rem;font-weight:900&quot;>IA</div>';">
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section id="skills">
-      <div class="container reveal">
-        <div class="section-head"><div class="eyebrow">What I work with</div><h3>My Skills</h3></div>
-        <div class="skills">
-          <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span>
-          <span class="skill">Responsive Design</span><span class="skill">Creative Thinking</span>
+  <section id="about">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="eyebrow">Get to know me</div>
+        <h3>About Me</h3>
+      </div>
+      <div class="card">
+        <p>Hi! I'm Ishtkhar Ahmed, a student, creator and aspiring web developer. I enjoy learning new things and creating creative digital experiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="eyebrow">What I work with</div>
+        <h3>My Skills</h3>
+      </div>
+      <div class="skills">
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Responsive Design</span>
+        <span class="skill">Creative Thinking</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="eyebrow">Some of my work</div>
+        <h3>My Projects</h3>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h4>Personal Portfolio</h4>
+          <p>A personal website to showcase my skills and work.</p>
+        </article>
+        <article class="card">
+          <h4>Creative Web Concept</h4>
+          <p>A creative web design concept focused on modern visuals.</p>
+        </article>
+        <article class="card">
+          <h4>Upcoming Project</h4>
+          <p>More creative work coming soon.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container reveal">
+      <div class="section-head">
+        <div class="eyebrow">Let's connect</div>
+        <h3>Contact Me</h3>
+      </div>
+      <div class="card contact-card">
+        <div>
+          <h4>Have a project or idea?</h4>
+          <p>Feel free to get in touch with me.</p>
+        </div>
+        <div class="contact-details">
+          <p>📧 Gmail:
+            <a href="mailto:ishtikharop@gmail.com">ishtikharop@gmail.com</a>
+          </p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <section id="projects">
-      <div class="container reveal">
-        <div class="section-head"><div class="eyebrow">Some of my work</div><h3>My Projects</h3></div>
-        <div class="card-grid">
-          <article class="card"><h4>Personal Portfolio</h4><p>A personal website to showcase my skills and work.</p></article>
-          <article class="card"><h4>Creative Web Concept</h4><p>A creative web design concept focused on modern visuals.</p></article>
-          <article class="card"><h4>Upcoming Project</h4><p>More creative work coming soon.</p></article>
-        </div>
-      </div>
-    </section>
+<footer>
+  <div class="container">© 2026 Ishtkhar Ahmed. All rights reserved.</div>
+</footer>
 
-    <section id="contact">
-      <div class="container reveal">
-        <div class="section-head"><div class="eyebrow">Let's connect</div><h3>Contact Me</h3></div>
-        <div class="card contact-card">
-          <div>
-            <h4>Have a project or idea?</h4>
-            <p>Feel free to get in touch with me.</p>
-          </div>
-          <div class="contact-details">
-            <p>📧 Gmail:
-              <a href="mailto:ishtikharop@gmail.com">ishtikharop@gmail.com</a>
-            </p>
-            <p>📞 Phone:
-              <a href="tel:+918447214507">+91 8447214507</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
 
-  <footer><div class="container">© 2026 Ishtkhar Ahmed. All rights reserved.</div></footer>
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
 
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+  });
+});
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((element, index) => {
-      element.style.transitionDelay = `${Math.min(index % 3, 2) * 100}ms`;
-      observer.observe(element);
-    });
-  </script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold:0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
 </body>
-          </html>
-          
+  </html>
+        
